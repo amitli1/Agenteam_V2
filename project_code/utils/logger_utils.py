@@ -2,7 +2,7 @@ import logging
 import os
 from datetime import datetime
 from project_code.app_config.settings import app_settings
-
+import re
 
 
 def get_timestamp_string():
@@ -11,6 +11,27 @@ def get_timestamp_string():
 
 CURRENT_DATE = get_timestamp_string()
 _LOG_NAME    = None
+
+def _get_next_log_number(output_path, prefix):
+    """
+    Scan output_path for files like '{prefix}{number}_{date}.txt'
+    and return the next available number (max existing + 1, or 1 if none).
+    """
+    if not os.path.isdir(output_path):
+        return 1
+
+    try:
+        pattern = re.compile(rf"^{re.escape(prefix)}(\d+)_.*\.txt$")
+        max_num = 0
+        for fname in os.listdir(output_path):
+            match = pattern.match(fname)
+            if match:
+                num = int(match.group(1))
+                max_num = max(max_num, num)
+    except Exception as ex:
+        return 0
+
+    return max_num + 1
 
 def init_logger(jetson_type):
     global _LOG_NAME
@@ -24,7 +45,11 @@ def init_logger(jetson_type):
     else:
         prefix = f"log_"
 
-    log_name = f"{app_settings.logging_and_records.output_path}/{prefix}{CURRENT_DATE}.txt"
+    output_path = app_settings.logging_and_records.output_path
+    next_number = _get_next_log_number(output_path, prefix)
+
+    #log_name = f"{app_settings.logging_and_records.output_path}/{prefix}{CURRENT_DATE}.txt"
+    log_name = f"{output_path}/{prefix}{next_number}_{CURRENT_DATE}.txt"
 
     logger = logging.getLogger()
     if logger.handlers:
