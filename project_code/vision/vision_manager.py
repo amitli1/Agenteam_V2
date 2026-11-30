@@ -54,13 +54,13 @@ class VisionManager(object):
         result     = True
         if vision_command == "point":
             if vision_cmd_action == "start":
-                self.start_point(text=f"focus on {objects_to_focus}")
+                self.start_point(text=f"point to {objects_to_focus}")
             else:
                 #self.stop_point()
                 self.start_point(text=f"")
         elif vision_command == "hold":
             if vision_cmd_action == "start":
-                self.start_hold(text=f"focus on {objects_to_focus}")
+                self.start_hold(text=f"point to {objects_to_focus}")
             else:
                 self.stop_hold()
         elif vision_command == "summary":
