@@ -59,8 +59,10 @@ class MainAir:
             address = f"http://{app_settings.general.ground_ip}:{app_settings.general.ground_port}/air_log_name"
             response = requests.post(address, json={"drone_role": self.drone_role, "log_name": self.log_name})
             logging.info(f"Sent log file name: {self.log_name} to ground, response: {response.status_code}")
+            return True
         except Exception as e:
             logging.error(f'Error while sending log file name to ground: {e}')
+        return False
 
     def send_text_to_user(self, text_to_user):
 
