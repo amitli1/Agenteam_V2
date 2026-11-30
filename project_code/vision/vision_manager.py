@@ -36,6 +36,14 @@ class VisionManager(object):
             daemon=True
         )
 
+    def log_nicely(self, title, data):
+        """Pretty-print a dict/list as indented JSON with a title header."""
+        try:
+            formatted = json.dumps(data, indent=4, ensure_ascii=False)
+        except TypeError:
+            formatted = str(data)
+        logging.info(f'{title}:\n{formatted}')
+
     def handle_vision_command(self, vision_command, vision_cmd_action, objects_to_focus):
 
         if app_settings.vision.use_online is False:
@@ -109,6 +117,7 @@ class VisionManager(object):
                 with open(app_settings.vision.pointing_settings_file, "r") as f:
                     payload_img = json.load(f)
 
+            self.log_nicely("payload_img", payload_img)
             r = requests.post(f"http://{get_running_ip()}:{app_settings.vision.point_port}/api/pointing-agent/start", json=payload_img)
             r.raise_for_status()
             res = r.json()
