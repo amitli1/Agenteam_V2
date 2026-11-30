@@ -50,7 +50,9 @@ class MainAir:
 
         self.log_name = log_name
         logging.info(f'Log name: {self.log_name}')
-        self.send_log_name_to_ground()
+
+        self.send_log_name = False
+        self.send_log_name = self.send_log_name_to_ground()
 
     def send_log_name_to_ground(self):
         try:
@@ -61,13 +63,19 @@ class MainAir:
             logging.error(f'Error while sending log file name to ground: {e}')
 
     def send_text_to_user(self, text_to_user):
+
+        res = False
         try:
             address    = f"http://{app_settings.general.ground_ip}:{app_settings.general.ground_port}/text_to_user"
             drone_role = "Master" if app_settings.general.run_as_master else "Slave"
             response   = requests.post(f"{address}", json={"drone_role": drone_role, "text_to_user": text_to_user})
             logging.info(f"[port: {self.quad_port}] Send text: {text_to_user} to ground, response: {response.status_code}")
+            res = True
         except Exception as e:
             logging.error(f'Error while sending: {text_to_user} to ground. error: {e}')
+            res = False
+        return res
+
 
 
     def on_hold_objects(self, hold_status):
@@ -97,6 +105,10 @@ class MainAir:
 
         while True:
             time.sleep(1)  # check every second
+
+            if self.send_log_name is False:
+                self.send_log_name = self.send_log_name_to_ground()
+
             with air_share_fields.quad_last_status_data_lock:
                 current_msg_id = air_share_fields.quad_last_status_msg_id
                 last_quad_msg = json.dumps(dict(quad_last_status_data))
