@@ -98,6 +98,19 @@ class VisionManager(object):
             logging.error(f'\nError sending use_system_prompt=false, res:\n {e}\n')
         return False
 
+    def send_raw_system_prompt(self):
+        try:
+            use_system_prompt = f"http://{get_running_ip()}:{app_settings.vision.point_port}/api/config/prompt"
+            command = {"raw_prompt_mode": True}
+            r = requests.post(use_system_prompt, json=command)
+            logging.info(f'Send to: {use_system_prompt}, command: {command}')
+            r.raise_for_status()
+            r = r.json()
+            return True
+        except Exception as e:
+            logging.error(f'\nError sending use_system_prompt=false, res:\n {e}\n')
+        return False
+
     def open_video_window(self, payload_img=None):
 
         if self.is_online is False:
@@ -131,6 +144,12 @@ class VisionManager(object):
                 logging.info(f'------------------------------------------------------------')
                 logging.info(f'Send system prompt, res: {res}')
                 logging.info(f'------------------------------------------------------------')
+
+                res &= self.send_raw_system_prompt()
+                logging.info(f'------------------------------------------------------------')
+                logging.info(f'Send raw system prompt, res: {res}')
+                logging.info(f'------------------------------------------------------------')
+
                 return res
             return success
         except Exception as e:
