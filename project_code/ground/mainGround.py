@@ -353,50 +353,6 @@ class MainGround:
                 except Exception as e:
                     logging.error(f"Error while sending plan to drone: {e}  (status_code = {r.status_code}) text = {r.text})")
 
-    # def handle_vision_command(self, text):
-    #
-    #     result_obj = {
-    #         "success"       : True,
-    #         "need_more_data": False,
-    #         "vision_command": None
-    #     }
-    #
-    #     # {'vision_commands': [{'command': 'point', 'need_more_data': False, 'objects': 'red car, blue truck'}]}
-    #     llm_result       = self.vision_parser.parse(text)
-    #     try:
-    #         llm_result       = llm_result['vision_commands'][0]
-    #         vision_command   = llm_result['command']
-    #         need_more_data   = llm_result['need_more_data']
-    #         objects_to_focus = llm_result['objects']
-    #     except Exception as e:
-    #         logging.error(f"Error while parsing vision command: {e}")
-    #         result_obj['success']        = False
-    #         result_obj['need_more_data'] = False
-    #         return result_obj
-    #
-    #     # save vision command in the return result
-    #     result_obj['vision_command'] = vision_command
-    #
-    #     if need_more_data:
-    #         result_obj['success']        = False
-    #         result_obj['need_more_data'] = True
-    #         return result_obj
-    #
-    #     command_to_air = {
-    #         "vision_command": vision_command,
-    #         "objects_to_focus": objects_to_focus
-    #     }
-    #
-    #     r = requests.post(self.master_drone_url, json={"command": "vision", "vision_command": command_to_air})
-    #     r.raise_for_status()
-    #
-    #     if r.status_code != 200:
-    #         logging.error(f"Unexpected status when sending command to air: {r.status_code}")
-    #         result_obj['success'] = False
-    #         result_obj['need_more_data'] = False
-    #         return result_obj
-    #
-    #     return result_obj
 
     def remove_wakewords(self, current_text):
         # remove wake word from last text command

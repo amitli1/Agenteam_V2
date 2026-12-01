@@ -16,6 +16,8 @@ class VisionManager(object):
         self.on_hold_status_callback = on_hold_status_callback
         self.fnc_send_text_to_user   = fnc_send_text_to_user
         self.use_for_summery_only    = use_for_summery_only
+        self.lock_event              = threading.Event()
+        self.current_agent_status    = None
 
         # point thread
         if self.use_for_summery_only is False:
@@ -187,7 +189,10 @@ class VisionManager(object):
                 current_agent_staus = data['agent']['status']
 
                 if current_agent_staus == "locked":
-                    None
+                    self.lock_event.set()
+                else:
+                    self.lock_event.clear()
+                self.current_agent_status = current_agent_staus
 
                 if current_agent_staus != last_agent_status:
                     point_status = f'Point agent status change from: {last_agent_status} to: {current_agent_staus}'
@@ -196,6 +201,10 @@ class VisionManager(object):
                 last_agent_status = current_agent_staus
 
         return last_is_active, last_agent_status
+
+    def wait_for_lock(self, timeout=None):
+        """Blocks until agent status becomes 'locked'. Returns True if locked, False if timed out."""
+        return self.lock_event.wait(timeout=timeout)
 
 
     def receive_vision_point_status(self):

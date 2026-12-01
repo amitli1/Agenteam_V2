@@ -158,6 +158,21 @@ class MainAir:
             logging.error(f'Error while sending stop_tracking: {e}')
             return False
 
+    def start_tracking_after_lock(self, timeout=15, max_wait=None):
+        start = time.time()
+        while True:
+            locked = self.visionManager.wait_for_lock(timeout=timeout)
+            if locked:
+                logging.info('Agent locked, sending start_tracking')
+                res = self.start_tracking()
+                self.send_text_to_user("Tracking started" if res else "Error while starting tracking after lock")
+                return
+            if max_wait is not None and (time.time() - start) > max_wait:
+                logging.error('Gave up waiting for lock')
+                self.send_text_to_user("Failed to lock on target, tracking not started")
+                return
+            logging.info('Still waiting for lock...')
+
     def on_ground_command(self):
         start_time = time.time()
         data       = request.get_json(silent=True)
@@ -202,10 +217,12 @@ class MainAir:
         elif data['command'] == 'follow':
             start_follow = data['start_follow']
             if start_follow:
-                logging.info(f'Start following object')
-                res = self.start_tracking()
-                if res is False:
-                    return jsonify({"error": "error while sending Start following message"}), 400
+                logging.info(f'Start following object - waiting for lock in background thread')
+                threading.Thread(
+                    target=self.start_tracking_after_lock,
+                    kwargs={"timeout": 10, "max_wait": 120},
+                    daemon=True,
+                ).start()
             else:
                 logging.info(f'Stop following object')
                 res = self.stop_tracking()
