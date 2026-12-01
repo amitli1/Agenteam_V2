@@ -36,9 +36,22 @@ class VisionManager(object):
             daemon=True
         )
 
+    def strip_comment_fields(self, data):
+        """Recursively remove any keys starting with '_comment' from dicts/lists."""
+        if isinstance(data, dict):
+            return {
+                k: self.strip_comment_fields(v)
+                for k, v in data.items()
+                if not k.startswith("_comment")
+            }
+        elif isinstance(data, list):
+            return [self.strip_comment_fields(item) for item in data]
+        return data
+
     def log_nicely(self, title, data):
         """Pretty-print a dict/list as indented JSON with a title header."""
         try:
+            data      = self.strip_comment_fields(data)
             formatted = json.dumps(data, indent=4, ensure_ascii=False)
         except TypeError:
             formatted = str(data)
