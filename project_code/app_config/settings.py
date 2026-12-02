@@ -80,6 +80,7 @@ class FLightPath(BaseModel):
   point_toward_structure_center: bool
   sleep_time_between_team_members_sec: float
   use_enu_edge_yaw_calculation: bool = False
+  surround_yaw_recalc_distance_m: float = 0.0
 
 class Speakers(BaseModel):
     card: int

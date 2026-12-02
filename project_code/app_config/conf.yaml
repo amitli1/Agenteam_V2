@@ -47,6 +47,7 @@ flightPath:
   spatial_distance: 10.0
   slave_drone_altitude_offset: 10.0
   point_toward_structure_center: true
+  surround_yaw_recalc_distance_m: 7   # 0 = current behaviour (yaw only per vertex)
   sleep_time_between_team_members_sec: 2
   use_enu_edge_yaw_calculation: true # ENU - East North Up coordinate system
 

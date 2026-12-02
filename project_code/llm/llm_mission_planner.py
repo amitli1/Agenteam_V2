@@ -246,6 +246,33 @@ class MissionPlannerAgent:
         return (math.degrees(math.atan2(x, y)) + 360.0) % 360.0
 
     @staticmethod
+    def _distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        """Flat-earth approx distance in meters (consistent with _offset_latlon)."""
+        mean_lat = math.radians((lat1 + lat2) / 2.0)
+        d_north = (lat2 - lat1) * 111_320.0
+        d_east = (lon2 - lon1) * 111_320.0 * math.cos(mean_lat)
+        return math.hypot(d_north, d_east)
+
+    @staticmethod
+    def _densify_closed_path(
+            coords: List[Tuple[float, float]], step_m: float
+    ) -> List[Tuple[float, float]]:
+        """Sample points every `step_m` meters along the closed polygon perimeter
+        (edges between consecutive coords, wrapping back to the first).
+        Always includes the original vertices (fraction 0 of each edge)."""
+        n = len(coords)
+        pts: List[Tuple[float, float]] = []
+        for i in range(n):
+            lat1, lon1 = coords[i]
+            lat2, lon2 = coords[(i + 1) % n]
+            edge_len = MissionPlannerAgent._distance_m(lat1, lon1, lat2, lon2)
+            num_steps = max(1, int(edge_len // step_m)) if edge_len > 0 else 1
+            for s in range(num_steps):
+                frac = (s * step_m) / edge_len if edge_len > 0 else 0.0
+                pts.append((lat1 + (lat2 - lat1) * frac, lon1 + (lon2 - lon1) * frac))
+        return pts
+
+    @staticmethod
     def _parse_with_rules(text_command: str) -> Dict[str, str]:
         """Deterministic fallback parser."""
         words = str(text_command).lower().replace(",", " ").split()
@@ -410,10 +437,22 @@ class MissionPlannerAgent:
                 n = len(coords)
 
                 if point_toward_structure_center:
+                    surround_step = float(app_settings.flightPath.surround_yaw_recalc_distance_m or 0.0)
+                    if surround_step <= 0:
+                        # unchanged: one waypoint per polygon vertex
+                        sample_pts = coords
+                    else:
+                        # extra waypoints every X meters, yaw recalculated at each
+                        sample_pts = self._densify_closed_path(coords, surround_step)
+
                     waypoints = [
                         (lat, lon, alt, self._bearing_deg(lat, lon, centroid_lat, centroid_lon))
-                        for lat, lon in coords
+                        for lat, lon in sample_pts
                     ]
+                    # waypoints = [
+                    #     (lat, lon, alt, self._bearing_deg(lat, lon, centroid_lat, centroid_lon))
+                    #     for lat, lon in coords
+                    # ]
                 else:
                     waypoints = []
                     for i in range(n):
