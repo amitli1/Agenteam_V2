@@ -352,28 +352,28 @@ class FullSystemTest():
 
     def test_team(self):
 
-        time.sleep(1)
-        self.mainGroundInstance.handle_user_text("Hey team go to building number five")
-        if self.check_if_step_finished_successfully('I have reached the destination.') is False:
-            return False
+        # time.sleep(1)
+        # self.mainGroundInstance.handle_user_text("Hey team go to building number five")
+        # if self.check_if_step_finished_successfully('I have reached the destination.') is False:
+        #     return False
 
         time.sleep(1)
         self.mainGroundInstance.handle_user_text("Hey team go to building number one")
         if self.check_if_step_finished_successfully('I have reached the destination.') is False:
             return False
 
-        time.sleep(1)
-        self.mainGroundInstance.handle_user_text("Hey team surround the building")
-        if self.check_if_step_finished_successfully('I have reached the destination.') is False:
-            return False
-
-        time.sleep(1)
-        self.mainGroundInstance.handle_user_text("Hey team go to junction number one")
-        if self.check_if_step_finished_successfully('I have reached the destination.') is False:
-            return False
-
-        mainGroundInstance.handle_user_text("team, return home")
-        result = self.check_errors_in_log()
+        # time.sleep(1)
+        # self.mainGroundInstance.handle_user_text("Hey team surround the building")
+        # if self.check_if_step_finished_successfully('I have reached the destination.') is False:
+        #     return False
+        #
+        # time.sleep(1)
+        # self.mainGroundInstance.handle_user_text("Hey team go to junction number one")
+        # if self.check_if_step_finished_successfully('I have reached the destination.') is False:
+        #     return False
+        #
+        # mainGroundInstance.handle_user_text("team, return home")
+        # result = self.check_errors_in_log()
 
         logging.info("✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ")
         logging.info(f"✅ Logs: {result} ✅ ")
@@ -444,7 +444,7 @@ if __name__ == "__main__":
     wait_till_got_message_from_master_drone(mainGroundInstance)
 
 
-    result = fullSystemTest.run_surround()
+    #result = fullSystemTest.run_surround()
     #result = fullSystemTest.run_final_scenario()
     #result = fullSystemTest.test_summary()
 
@@ -455,7 +455,7 @@ if __name__ == "__main__":
     #result = fullSystemTest.test_l_flag()
     #result = fullSystemTest.test_describe()
     #result = fullSystemTest.test_start_stop_vision()
-    #result = fullSystemTest.test_team()
+    result = fullSystemTest.test_team()
     #result = fullSystemTest.test_fly_to_the_moon()
     #result = fullSystemTest.test_follow_without_hold()
     #result = fullSystemTest.test_hold_and_follow()

@@ -91,8 +91,8 @@ if __name__ == "__main__":
     # slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': None}
 
     # junction, 1, 29.9157222, 34.8424534, 0, 90, 180, "[29.9157222, 34.8424534]"
-    master = {'lat': 29.8498713, 'lon': 34.2735984, 'alt': 17.0, 'yaw': None}
-    slave = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': None}
+    master = {'lat': 29.9156818, 'lon': 34.8418619, 'alt': 17.0, 'yaw': 127.56560194017436}
+    slave =  {'lat': 29.9156818, 'lon': 34.84196554009459, 'alt': 27.0, 'yaw': 65.44839542222752}
 
     yawCalulcation = YawCalulcation()
     new_slave_yaw = yawCalulcation.calc_slave_yaw(master, slave)
