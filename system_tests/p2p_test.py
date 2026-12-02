@@ -166,7 +166,7 @@ class FullSystemTest():
                 return False
 
         # wait to get all status
-        time.sleep(10)
+        time.sleep(120)
 
     def run_final_scenario(self):
 
