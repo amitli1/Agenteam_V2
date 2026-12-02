@@ -9,6 +9,7 @@ from project_code.utils.utils import log_boxed
 import matplotlib.pyplot as plt
 import numpy as np
 import math
+import re
 
 def log_plan_list(team_member_label, plan_list):
     """
@@ -100,6 +101,88 @@ def plot_result(building_location, plan_list, margin_m=30.0):
     ax.grid(True)
     plt.show()
 
+
+def haversine_distance(lat1, lon1, lat2, lon2):
+    """Calculate distance between two GPS coordinates in meters."""
+    R = 6371000  # Earth radius in meters
+
+    lat1, lon1, lat2, lon2 = map(
+        math.radians, [lat1, lon1, lat2, lon2]
+    )
+
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
+
+    a = (
+        math.sin(dlat / 2) ** 2
+        + math.cos(lat1) * math.cos(lat2)
+        * math.sin(dlon / 2) ** 2
+    )
+
+    return 2 * R * math.asin(math.sqrt(a))
+
+
+def calc_polygon_perimeter(building_location):
+    coords = parse_polygon(building_location)
+    perimeter = 0
+
+    if len(coords) < 2:
+        print("Polygon perimeter: not enough coordinates to compute")
+        return perimeter
+
+    for i in range(len(coords)):
+        lat1, lon1 = coords[i]
+        lat2, lon2 = coords[(i + 1) % len(coords)]
+
+        perimeter += haversine_distance(lat1, lon1, lat2, lon2)
+
+    print(f"Polygon perimeter: {perimeter:.2f} meters")
+    return perimeter
+
+
+def calc_polygon_sides(building_location):
+    coords = parse_polygon(building_location)
+
+    if len(coords) < 2:
+        print("Polygon sides: not enough coordinates to compute")
+        return
+
+    for i in range(len(coords)):
+        lat1, lon1 = coords[i]
+        lat2, lon2 = coords[(i + 1) % len(coords)]
+
+        distance = haversine_distance(lat1, lon1, lat2, lon2)
+
+        print(f"Side {i + 1}: {distance:.2f} meters")
+
+
+def parse_polygon(building_location):
+    """Extract (lat, lon) coordinates from geometry string.
+
+    The geometry string looks like "[lat lon, lat lon, ...]" where each
+    pair is separated by a comma and the lat/lon within a pair is
+    separated by whitespace. Splitting on whitespace alone (as before)
+    leaves a trailing comma attached to the longitude value and crashes
+    float() conversion, so we split on commas first.
+    """
+    geometry = building_location["geometry"].strip()
+
+    if geometry.startswith("[") and geometry.endswith("]"):
+        geometry = geometry[1:-1]
+
+    coords = []
+    for item in geometry.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        parts = item.split()
+        if len(parts) != 2:
+            continue
+        lat, lon = float(parts[0]), float(parts[1])
+        coords.append((lat, lon))
+
+    return coords
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",)
 
@@ -133,5 +216,7 @@ if __name__ == "__main__":
 
     plan_list = result['plan']['buddy']
     log_plan_list('buddy', plan_list)
-
+    print(building_location)
+    calc_polygon_perimeter(building_location)
+    calc_polygon_sides(building_location)
     plot_result(building_location, plan_list)
