@@ -217,12 +217,17 @@ class MainAir:
         elif data['command'] == 'follow':
             start_follow = data['start_follow']
             if start_follow:
-                logging.info(f'Start following object - waiting for lock in background thread')
-                threading.Thread(
-                    target=self.start_tracking_after_lock,
-                    kwargs={"timeout": 10, "max_wait": 120},
-                    daemon=True,
-                ).start()
+                #logging.info(f'Start following object - waiting for lock in background thread')
+                logging.info(f'Start following object')
+                res = self.start_tracking()
+                if res is False:
+                    return jsonify({"error": "error while sending Start following message"}), 400
+
+                # threading.Thread(
+                #     target=self.start_tracking_after_lock,
+                #     kwargs={"timeout": 10, "max_wait": 120},
+                #     daemon=True,
+                # ).start()
             else:
                 logging.info(f'Stop following object')
                 res = self.stop_tracking()

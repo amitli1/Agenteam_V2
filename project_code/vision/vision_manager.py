@@ -188,10 +188,10 @@ class VisionManager(object):
             if 'status' in data['agent']:
                 current_agent_staus = data['agent']['status']
 
-                if current_agent_staus == "locked":
-                    self.lock_event.set()
-                else:
-                    self.lock_event.clear()
+                # if current_agent_staus == "locked":
+                #     self.lock_event.set()
+                # else:
+                #     self.lock_event.clear()
                 self.current_agent_status = current_agent_staus
 
                 if current_agent_staus != last_agent_status:
