@@ -266,6 +266,17 @@ def test_20(parser, text):
     }
     return _check(result, expected, text, elapsed)
 
+def test_21(parser, text):
+    # "Hey buddy stop follow"
+    result, elapsed = _run(parser, text)
+    expected = {
+        "fly_command": {"fly_cmd_type": "follow", "location": ""},
+        "vision_command": {"vision_cmd_type": "point", "vision_cmd_action": "stop", "objects": ""},
+        "team_member": "buddy",
+        "need_more_data": False,
+    }
+    return _check(result, expected, text, elapsed)
+
 def run_all_tests():
     parser = LlmCommandParser_V2()
 
@@ -289,7 +300,8 @@ def run_all_tests():
         (test_17, "Hey buddy hold"),
         (test_18, "' Hey jarvis, surround the building and tell me what you see. Hey jarvis, look for people and weapons.'"),
         (test_19,"'Hey team stop hold'"),
-        (test_20, "'Hey team stop pointing'")
+        (test_20, "'Hey team stop pointing'"),
+        (test_21, "Hey buddy stop follow")
 
 
     ]
