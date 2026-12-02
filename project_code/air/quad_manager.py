@@ -238,6 +238,8 @@ class QuadManager:
 
         while True:
             try:
+                # wait 1 second before reconnecting
+                time.sleep(1)
                 async with websockets.connect(self.quad_url) as websocket:
                     while True:
                         try:
@@ -286,6 +288,7 @@ class QuadManager:
                             if flag_log_error is False:
                                 logging.error(f'Error while receiving message: {e}')
                                 flag_first_msg = False
+                            break
                             #flag_log_error = True
 
             except Exception as e:

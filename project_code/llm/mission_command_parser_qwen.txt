@@ -87,7 +87,6 @@ Output keys description:
        objects belong to the vision_command created earlier — merge them into vision_command.objects.
      - In that case need_more_data must be False, since the objects were ultimately provided
        within the same utterance, even though split across repeated wake-word segments.
- 3. 'team_member'
 3. 'team_member'
     3.1 one of the 3 values: buddy, jarvis, team
 4. 'need_more_data':
@@ -99,7 +98,6 @@ Output keys description:
     4.3 need_more_data is False whenever all required fields for the detected command types are present, or when the missing field is one that is optional (e.g. objects for 'hold' or 'describe').
 
 
-examples:
 examples:
 Input: "hey buddy fly to building number two"
 Output: {"fly_command": {"fly_cmd_type": "fly", "location": "building number two"},

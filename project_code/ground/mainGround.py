@@ -410,7 +410,7 @@ class MainGround:
                 return
 
             self.run_tts("what should I look for ?", "ground")
-            text                     = self.remove_wakewords(text)
+            #text                     = self.remove_wakewords(text)
             self.last_text_command   = text
             self.log_wait_for_next_command()
             return
