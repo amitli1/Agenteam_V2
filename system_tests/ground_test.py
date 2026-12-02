@@ -19,7 +19,7 @@ def wait_for_port(host, port, timeout=10):
     return False
 
 
-def send_drone_status_to_ground(lat, lon):
+def send_drone_status_to_ground(drone_role, lat, lon):
     status_url = f"http://{app_settings.general.ground_ip}:{app_settings.general.ground_port}/status"
     quad_data = {
         "lat": lat,
@@ -28,7 +28,7 @@ def send_drone_status_to_ground(lat, lon):
         "body_orientation_deg": {"yaw": 210},
     }
     payload = {
-        "drone_role": "master",
+        "drone_role": drone_role,
         "last_quad_msg": json.dumps(quad_data),
     }
     response = requests.post(status_url, json=payload)
@@ -39,12 +39,23 @@ if __name__ == "__main__":
     if mainGround.start_ground():
         wait_for_port(app_settings.general.ground_ip, app_settings.general.ground_port)
 
-    send_drone_status_to_ground(lat=32.8503198, lon=35.2737397)
-    mainGround.handle_user_text('Hey buddy, go to building number one.')
-    send_drone_status_to_ground(lat=32.8501401, lon=35.2737397)
+    TEST_1 = False
+    TEST_2 = True
+
+    if TEST_1:
+        send_drone_status_to_ground(drone_role='master', lat=32.8503198, lon=35.2737397)
+        mainGround.handle_user_text('Hey buddy, go to building number one.')
+        send_drone_status_to_ground(drone_role='master', lat=32.8501401, lon=35.2737397)
 
 
-    mainGround.handle_user_text('Hey buddy, surround the building and tell me what you see.')
-    mainGround.handle_user_text('Hey buddy, look for people and weapons.')
+        mainGround.handle_user_text('Hey buddy, surround the building and tell me what you see.')
+        mainGround.handle_user_text('Hey buddy, look for people and weapons.')
+
+    if TEST_2:
+        send_drone_status_to_ground(drone_role='master', lat=32.8503198, lon=35.2737397)
+        send_drone_status_to_ground(drone_role='slave', lat=32.8503198, lon=35.2737397)
+        mainGround.handle_user_text('Hey team, go to junction number 1')
+        mainGround.handle_user_text('Hey team, hold the junction.')
+
 
     mainGround.flask_groundthread.join()

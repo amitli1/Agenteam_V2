@@ -239,10 +239,13 @@ class MainGround:
         msg          = request.get_json(silent=True)
         drone_role   = msg['drone_role']
         text_to_user = msg['text_to_user']
-        logging.info(f'Got text: {text_to_user} from: {drone_role}')
 
-        if not self.run_tts(text_to_user, drone_role):
-            return f"Error while sending text: {text_to_user} to TTS tool", 400
+        #logging.info(f'Got text: {text_to_user} from: {drone_role}')
+        log_boxed("Text To User", [f"drone_role: {drone_role}", f"text_to_user: {text_to_user}"])
+
+        if drone_role.lower() == 'master':
+            if not self.run_tts(text_to_user, drone_role):
+                return f"Error while sending text: {text_to_user} to TTS tool", 400
 
         return "OK", 200
 
