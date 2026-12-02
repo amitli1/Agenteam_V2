@@ -75,16 +75,23 @@ def plot_drones(master, slave):
     plt.show()
 if __name__ == "__main__":
     #= junction,1,32.8498713,35.2735984,15,284.52,nan,"[32.8498713,35.2735984]"
-    #master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': 284.0}
-    #slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': 1.0}
+    master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': 284.0}
+    slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': 1.0}
+    #280
 
-    master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': 45}
-    slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': -45}
+    # building,1,32.8501401,35.2737397,15,231.7,nan,"[32.8501401 35.2737397, 32.85027 35.2733504, 32.8498088 35.2731941, 32.8497353 35.2736173]"
+    # master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 231.0, 'yaw': 284.0}
+    # slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': 1.0}
+    # 280
+
+    #master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': 45}
+    #slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': -45}
 
     # master = {'lat': 32.8498713, 'lon': 35.2735984, 'alt': 17.0, 'yaw': None}
     # slave = {'lat': 32.8498713, 'lon': 35.27370532974228, 'alt': 27.0, 'yaw': None}
 
     yawCalulcation = YawCalulcation()
     new_slave_yaw = yawCalulcation.calc_slave_yaw(master, slave)
+    print(new_slave_yaw)
     slave['yaw'] = new_slave_yaw
     plot_drones(master, slave)

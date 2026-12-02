@@ -49,6 +49,7 @@ class DataBase(BaseModel):
     db_path: str
     max_area_in_meters: int
     audio_files: str
+    recalc_slave_yaw: bool = False
 
 class Vision(BaseModel):
     use_online: bool

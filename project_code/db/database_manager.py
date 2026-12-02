@@ -13,6 +13,25 @@ class DatabaseManager:
     def __init__(self):
         self.df_db = pd.read_csv(app_settings.database.db_path)
         self.print_db_nicely()
+        if app_settings.database.recalc_slave_yaw:
+            self.recalc_slave_yaw()
+            self.print_db_nicely()
+
+    def recalc_slave_yaw(self):
+        from project_code.utils.yaw_calulcation import YawCalulcation
+        yaw_calc = YawCalulcation()
+        for i in range(len(self.df_db)):
+            row = self.df_db.iloc[i]
+            master = {'lat': row.lat, 'lon': row.lon, 'yaw': row.master_yaw}
+            slave = {'lat': row.lat, 'lon': row.lon, 'yaw': row.slave_yaw}
+
+            old_slave_yaw = row.slave_yaw
+            new_slave_yaw = yaw_calc.calc_slave_yaw(master, slave)
+
+            entity = f"{row.entity_type}_{row.entity_number}"
+            logging.info(f"[{entity}] slave_yaw: {old_slave_yaw} -> {new_slave_yaw}")
+
+            self.df_db.at[self.df_db.index[i], "slave_yaw"] = new_slave_yaw
 
     def check_required_columns(self) -> bool:
         missing = [c for c in REQUIRED_COLUMNS if c not in self.df_db.columns]
