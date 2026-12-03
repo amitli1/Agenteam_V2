@@ -452,10 +452,12 @@ class VisionManager(object):
 
     def stop_summary(self):
         if not self.is_online:
-            return
+            return ""
 
+        start_time = time.time()
+        res        = ""
         try:
-            payload = {"task": "stop_summarizing"}
+            payload    = {"task": "stop_summarizing"}
             if self.use_for_summery_only is True:
                 url = f"http://{app_settings.vision.ground_summary_agent_ip}:{app_settings.vision.summary_port}/stop_sum"
             else:
@@ -466,10 +468,11 @@ class VisionManager(object):
             res = r.json()
             res = res.get("summary", "")
         except Exception as e:
-            logging.error(f'Error sending stop_summarizing: {e}  ')
+            logging.error(f'Error sending stop_summarizing: {e}')
             res = ""
 
-        logging.info(f'Got stop_summarizing message: {res}')
+        end_time = time.time()
+        logging.info(f'[{(end_time-start_time):.2f} sec] Got stop_summarizing message: {res}')
         return res
 
     def describe_summerization(self, text):

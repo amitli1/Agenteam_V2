@@ -176,6 +176,8 @@ class MainGround:
 
         except Exception as e:
             logging.error(f"Error while sending text to TTS server: {e}")
+            return False
+        return True
 
     def run_tts(self, text_to_user, drone_role=""):
 
