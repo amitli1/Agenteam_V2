@@ -294,9 +294,15 @@ class MainGround:
         if 'home' in command['fly_command']:
             if (command['team_member'] == "team") or (command['team_member'] == "buddy"):
                 r = requests.post(self.master_drone_url, json={"command": "home"})
+                if r.status_code != 200:
+                    logging.error(f"Error sending home command to master drone: {r.text}")
+                    return False
 
             if (command['team_member'] == "team") or (command['team_member'] == "jarvis"):
                 r = requests.post(self.slave_drone_url, json={"command": "home"})
+                if r.status_code != 200:
+                    logging.error(f"Error sending home command to slave drone: {r.text}")
+                    return False
 
         elif 'follow' in command['fly_command']:
 
@@ -305,10 +311,16 @@ class MainGround:
             if (command['team_member'] == "team") or (command['team_member'] == "buddy"):
                 log_boxed("Sending follow command to master drone", [f"start_follow: {has_object_to_follow}"])
                 r = requests.post(self.master_drone_url, json={"command": "follow", "start_follow": has_object_to_follow})
+                if r.status_code != 200:
+                    logging.error(f"Error sending follow command to master drone: {r.text}")
+                    return False
 
             if (command['team_member'] == "jarvis"):
                 log_boxed("Sending follow command to slave drone", [f"start_follow: {has_object_to_follow}"])
                 r = requests.post(self.slave_drone_url, json={"command": "follow", "start_follow": has_object_to_follow})
+                if r.status_code != 200:
+                    logging.error(f"Error sending follow command to slave drone: {r.text}")
+                    return False
 
         else:
             result = self.llmMissionPlanner.get_way_points(text_command          = command['fly_command'],
@@ -353,10 +365,12 @@ class MainGround:
                             plan_list = result['plan']['jarvis']
                             self.log_plan_list("jarvis", plan_list)
                             r         = requests.post(self.slave_drone_url, json={"command": "plan", "plan_list": plan_list})
+                            if r.status_code != 200:
+                                logging.error(f"Error sending plan to slave drone: {r.text}")
                         except Exception as e:
                             logging.error(f"Error sending plan to slave drone: {e}")
                 except Exception as e:
-                    logging.error(f"Error while sending plan to drone: {e}  (status_code = {r.status_code}) text = {r.text})")
+                    logging.error(f"Error while sending plan to drone: {e} ")
 
 
     def remove_wakewords(self, current_text):
