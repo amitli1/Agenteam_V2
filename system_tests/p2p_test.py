@@ -350,6 +350,18 @@ class FullSystemTest():
         logging.info( "✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ")
         return result
 
+    def test_follow_slave(self):
+
+
+        # --- step 1
+        # self.mainGroundInstance.handle_user_text("Hey jarvis go to junction number one")
+        # if self.check_if_step_finished_successfully('I have reached the destination.') is False:
+        #     return False
+
+        # --- step 2
+        self.mainGroundInstance.handle_user_text("Hey jarvis hold the junction and if you see white vehicle follow it")
+        time.sleep(30)
+
     def test_team(self):
 
         # time.sleep(1)
@@ -428,7 +440,15 @@ def wait_till_got_message_from_master_drone(mainGroundInstance):
     logging.info('Got message from master drone, continue with the test')
 
 
+def wait_till_got_message_from_slave_drone(mainGroundInstance):
 
+    logging.info('Wait till getting message from slave drone')
+    while True:
+        if mainGroundInstance.slave_drone_location is None:
+            time.sleep(1)
+        else:
+            break
+    logging.info('Got message from master drone, continue with the test')
 
 
 
@@ -442,6 +462,7 @@ if __name__ == "__main__":
     fullSystemTest = FullSystemTest(mainGroundInstance)
     mainGroundInstance.set_fnc_test_callback(fullSystemTest.wait_for_text_from_air)
     wait_till_got_message_from_master_drone(mainGroundInstance)
+    wait_till_got_message_from_slave_drone(mainGroundInstance)
 
 
     #result = fullSystemTest.run_surround()
@@ -455,7 +476,8 @@ if __name__ == "__main__":
     #result = fullSystemTest.test_l_flag()
     #result = fullSystemTest.test_describe()
     #result = fullSystemTest.test_start_stop_vision()
-    result = fullSystemTest.test_team()
+    #result = fullSystemTest.test_team()
+    result = fullSystemTest.test_follow_slave()
     #result = fullSystemTest.test_fly_to_the_moon()
     #result = fullSystemTest.test_follow_without_hold()
     #result = fullSystemTest.test_hold_and_follow()

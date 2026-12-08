@@ -47,7 +47,7 @@ flightPath:
   spatial_distance: 10.0
   slave_drone_altitude_offset: 10.0
   point_toward_structure_center: true
-  surround_yaw_recalc_distance_m: 7   # 0 = current behaviour (yaw only per vertex)
+  surround_yaw_recalc_distance_m: 12   # 0 = current behaviour (yaw only per vertex)
   sleep_time_between_team_members_sec: 2
   use_enu_edge_yaw_calculation: true # ENU - East North Up coordinate system
 
@@ -72,7 +72,7 @@ logging_and_records:
   output_path: /mnt/nvme/outputs
 
 database:
-    db_path: app_config/gazebo_sim.csv #l_flag_location.csv #airsim_poly_db.csv # airsim_poly_db, teradion_db, l_flag_location
+    db_path: app_config/l_flag_location.csv #l_flag_location.csv #airsim_poly_db.csv # airsim_poly_db, teradion_db, l_flag_location
     max_area_in_meters: 2500
     audio_files: audio/audio_files/English
     recalc_slave_yaw: false
