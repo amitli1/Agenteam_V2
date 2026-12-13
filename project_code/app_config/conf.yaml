@@ -44,7 +44,7 @@ general:
   external_speakers_ip: 127.0.0.1
 
 flightPath:
-  default_drone_altitude: 17.0
+  default_drone_altitude: 20.0
   spatial_distance: 10.0
   slave_drone_altitude_offset: 10.0
   point_toward_structure_center: true
