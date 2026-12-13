@@ -236,6 +236,18 @@ class MainGround:
 
         return True
 
+    def send_to_external_speakers(self, drone_role, text_to_user):
+        try:
+            url = f"http://{get_running_ip()}:8031/text_to_user/"
+            payload = {
+                "text": text_to_user
+            }
+            response = requests.post(url, json=payload)
+            if response.status_code != 200:
+                logging.error(f'Error while sending text to external speakers: error: {response.status_code}')
+        except Exception as e:
+            logging.error(f'Error while sending text: {drone_role}:{text_to_user} to External speakers')
+
     def on_air_text_to_user(self):
 
         msg          = request.get_json(silent=True)
@@ -248,6 +260,10 @@ class MainGround:
         if drone_role.lower() == 'master':
             if not self.run_tts(text_to_user, drone_role):
                 return f"Error while sending text: {text_to_user} to TTS tool", 400
+
+            self.send_to_external_speakers(drone_role, text_to_user)
+        else:
+            self.monitorCollector.update_text_to_user(drone_role, text_to_user)
 
         return "OK", 200
 
