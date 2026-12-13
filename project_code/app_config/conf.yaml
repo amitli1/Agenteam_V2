@@ -66,7 +66,7 @@ vision:
   pointing_settings_file: app_config/pointing_settings.json
   remote_debug_agent_ip: localhost  #10.42.0.21 # or None
   run_summery_agent_on_ground: true
-  ground_summary_agent_ip: 127.0.0.1
+  ground_summary_agent_ip: 192.168.144.127
 
 
 logging_and_records:
