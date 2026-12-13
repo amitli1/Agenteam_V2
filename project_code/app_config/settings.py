@@ -73,6 +73,7 @@ class General(BaseModel):
     ground_ip: str
     ground_port: int
     wait_for_first_air_message: bool
+    external_speakers_ip: str
 
 class FLightPath(BaseModel):
   default_drone_altitude: float

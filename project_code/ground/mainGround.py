@@ -238,7 +238,7 @@ class MainGround:
 
     def send_to_external_speakers(self, drone_role, text_to_user):
         try:
-            url = f"http://{get_running_ip()}:8031/text_to_user/"
+            url = f"http://{app_settings.general.external_speakers_ip}:8031/text_to_user/"
             payload = {
                 "text": text_to_user
             }

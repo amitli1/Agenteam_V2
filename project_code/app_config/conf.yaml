@@ -41,6 +41,7 @@ general:
   ground_port: 8123
 
   wait_for_first_air_message: false
+  external_speakers_ip: 127.0.0.1
 
 flightPath:
   default_drone_altitude: 17.0
