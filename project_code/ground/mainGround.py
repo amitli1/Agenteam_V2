@@ -244,7 +244,7 @@ class MainGround:
                 "text": text_to_user
             }
             logging.info(f'Send text to external speakers {url} text: {text_to_user}')
-            response = requests.post(url, json=payload)
+            response = requests.post(url, json=payload, timeout=(1,1))
             if response.status_code != 200:
                 logging.error(f'Error while sending text to external speakers: error: {response.status_code}')
         except Exception as e:
