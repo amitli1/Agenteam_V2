@@ -182,6 +182,7 @@ class MainGround:
     def run_tts(self, text_to_user, drone_role=""):
 
         self.monitorCollector.update_text_to_user(drone_role, text_to_user)
+        self.send_to_external_speakers(drone_role, text_to_user)
 
         if self.fnc_test_callback is not None:
             self.fnc_test_callback(text_to_user)
@@ -242,11 +243,12 @@ class MainGround:
             payload = {
                 "text": text_to_user
             }
+            logging.info(f'Send text to external speakers {url} text: {text_to_user}')
             response = requests.post(url, json=payload)
             if response.status_code != 200:
                 logging.error(f'Error while sending text to external speakers: error: {response.status_code}')
         except Exception as e:
-            logging.error(f'Error while sending text: {drone_role}:{text_to_user} to External speakers')
+            logging.error(f'Error while sending text: {drone_role}:{text_to_user} to External speakers. error: {e}')
 
     def on_air_text_to_user(self):
 
@@ -261,7 +263,7 @@ class MainGround:
             if not self.run_tts(text_to_user, drone_role):
                 return f"Error while sending text: {text_to_user} to TTS tool", 400
 
-            self.send_to_external_speakers(drone_role, text_to_user)
+            #self.send_to_external_speakers(drone_role, text_to_user)
         else:
             self.monitorCollector.update_text_to_user(drone_role, text_to_user)
 
