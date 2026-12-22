@@ -157,5 +157,5 @@ class SoundPlayerManager:
                 logging.info(f'\tcard: {card}m device: {device}')
 
                 logging.error("Reloading app (try to work with the sound cards.")
-                os._exit(1)
+                #os._exit(1)
 

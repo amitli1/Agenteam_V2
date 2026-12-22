@@ -167,7 +167,7 @@ class MainGround:
     def handle_stop_summary_text(self, text_to_user):
         try:
             logging.info(f'Send summary to TTS: {text_to_user}')
-            response = requests.post(f"http://{get_running_ip()}:8002/synthesize/", json={"text": text_to_user})
+            response = requests.post(f"http://{get_running_ip()}:8002/synthesize/", json={"text": text_to_user}, timeout=(1,1))
             data     = response.json()
             if response.status_code != 200:
                 return False
@@ -258,6 +258,9 @@ class MainGround:
 
         #logging.info(f'Got text: {text_to_user} from: {drone_role}')
         log_boxed("Text To User", [f"drone_role: {drone_role}", f"text_to_user: {text_to_user}"])
+
+        # if not self.run_tts(text_to_user, drone_role):
+        #     return f"Error while sending text: {text_to_user} to TTS tool", 400
 
         if drone_role.lower() == 'master':
             if not self.run_tts(text_to_user, drone_role):
