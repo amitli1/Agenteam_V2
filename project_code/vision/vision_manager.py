@@ -463,17 +463,19 @@ class VisionManager(object):
             else:
                 url = f"http://{get_running_ip()}:{app_settings.vision.summary_port}/stop_sum"
             logging.info(f'Send message to: {url} with: {payload}')
-            r = requests.post(url, json=payload, timeout=(1,1))
+            r = requests.post(url, json=payload, timeout=(1,10))
             r.raise_for_status()
             res = r.json()
             res = res.get("summary", "")
+
+            end_time = time.time()
+            logging.info(f'[{(end_time - start_time):.2f} sec] Got stop_summarizing message: {res}')
+            if res != "":
+                self.fnc_send_text_to_user(res)
         except Exception as e:
             logging.error(f'Error sending stop_summarizing: {e}')
             res = ""
 
-        end_time = time.time()
-        logging.info(f'[{(end_time-start_time):.2f} sec] Got stop_summarizing message: {res}')
-        self.fnc_send_text_to_user(res)
         return res
 
     def describe_summerization(self, text):
